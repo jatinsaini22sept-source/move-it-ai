@@ -8,10 +8,10 @@ const uid = () => Math.random().toString(36).slice(2, 10);
  */
 export function fallbackPlan(input: {
   objective: string;
-  deadline?: string;
-  hours?: string;
-  level?: string;
-  material?: string;
+  deadline?: string | undefined;
+  hours?: string | undefined;
+  level?: string | undefined;
+  material?: string | undefined;
 }): Plan {
   const objective = input.objective.trim() || "Make measurable progress this week";
   const constraints = [

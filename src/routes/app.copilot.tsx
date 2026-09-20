@@ -156,7 +156,7 @@ function Copilot() {
                         Add to today
                       </Button>
                       <Button asChild size="sm" variant="outline" className="border-border-strong">
-                        <Link to="/app/execute">
+                        <Link to="/app/execute" search={{ task: undefined }}>
                           Start now <ArrowRight className="ml-1.5 size-3.5" />
                         </Link>
                       </Button>

@@ -11,7 +11,7 @@ import { useDerived, useStore } from "@/lib/store";
 
 export const Route = createFileRoute("/app/execute")({
   validateSearch: (search: Record<string, unknown>) => ({
-    task: typeof search.task === "string" ? search.task : undefined,
+    task: typeof search["task"] === "string" ? (search["task"] as string) : undefined,
   }),
   head: () => ({
     meta: [
@@ -28,7 +28,8 @@ export const Route = createFileRoute("/app/execute")({
 });
 
 function Execute() {
-  const { task: taskId } = Route.useSearch();
+  const search = Route.useSearch();
+  const taskId = search.task;
   const navigate = useNavigate();
   const { state, setTaskStatus, addEvidence } = useStore();
   const { today } = useDerived();
@@ -72,7 +73,8 @@ function Execute() {
     );
   }
 
-  const target = task.minutes * 60;
+  const active = task;
+  const target = active.minutes * 60;
   const progress = Math.min(100, (seconds / target) * 100);
   const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
   const ss = String(seconds % 60).padStart(2, "0");
@@ -116,7 +118,7 @@ function Execute() {
           </div>
           <div>
             <dt className="label-xs">Estimated time</dt>
-            <dd className="mt-1.5 text-sm text-muted-foreground">{task.minutes} minutes</dd>
+            <dd className="mt-1.5 text-sm text-muted-foreground">{active.minutes} minutes</dd>
           </div>
           <div>
             <dt className="label-xs">Definition of done</dt>

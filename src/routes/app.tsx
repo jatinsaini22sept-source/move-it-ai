@@ -20,15 +20,15 @@ export const Route = createFileRoute("/app")({
 
 const NAV = [
   { to: "/app", label: "Dashboard", icon: LayoutDashboard, exact: true },
-  { to: "/app/today", label: "Today", icon: Sun },
-  { to: "/app/decide", label: "Decide", icon: Scale },
-  { to: "/app/drop", label: "Drop anything", icon: Inbox },
-  { to: "/app/workflow", label: "Workflow", icon: GitBranch },
-  { to: "/app/projects", label: "Projects", icon: Target },
-  { to: "/app/outcomes", label: "Outcomes", icon: BarChart3 },
-  { to: "/app/review", label: "Weekly review", icon: CalendarCheck },
-  { to: "/app/record", label: "Execution record", icon: History },
-  { to: "/app/copilot", label: "Copilot", icon: MessageSquare },
+  { to: "/app/today", label: "Today", icon: Sun, exact: false },
+  { to: "/app/decide", label: "Decide", icon: Scale, exact: false },
+  { to: "/app/drop", label: "Drop anything", icon: Inbox, exact: false },
+  { to: "/app/workflow", label: "Workflow", icon: GitBranch, exact: false },
+  { to: "/app/projects", label: "Projects", icon: Target, exact: false },
+  { to: "/app/outcomes", label: "Outcomes", icon: BarChart3, exact: false },
+  { to: "/app/review", label: "Weekly review", icon: CalendarCheck, exact: false },
+  { to: "/app/record", label: "Execution record", icon: History, exact: false },
+  { to: "/app/copilot", label: "Copilot", icon: MessageSquare, exact: false },
 ] as const;
 
 function AppLayout() {
@@ -54,7 +54,7 @@ function AppLayout() {
             <Link
               key={item.to}
               to={item.to}
-              activeOptions={{ exact: item.exact ?? false }}
+              activeOptions={{ exact: item.exact }}
               activeProps={{ className: "bg-sidebar-accent text-foreground" }}
               inactiveProps={{ className: "text-muted-foreground hover:bg-sidebar-accent/60" }}
               className="flex shrink-0 items-center gap-2.5 rounded-md px-3 py-2 text-sm whitespace-nowrap transition-colors"

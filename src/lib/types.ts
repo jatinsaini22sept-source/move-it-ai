@@ -16,9 +16,9 @@ export interface Task {
   minutes: number;
   dod: string;
   status: TaskStatus;
-  projectId?: string;
-  blocker?: string;
-  today?: boolean;
+  projectId?: string | undefined;
+  blocker?: string | undefined;
+  today?: boolean | undefined;
 }
 
 export interface Milestone {
