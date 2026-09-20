@@ -85,7 +85,7 @@ function Execute() {
     setNotice(null);
     try {
       const res = await unblock({
-        data: { task: task.title, dod: task.dod, blocker: blockerText },
+        data: { task: active.title, dod: active.dod, blocker: blockerText },
       });
       if (res.help) setHelp(res.help);
       else setNotice(res.message ?? "AI was unavailable.");
