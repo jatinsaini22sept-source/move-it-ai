@@ -21,7 +21,7 @@ export const Route = createFileRoute("/app/")({
       },
     ],
   }),
-  component: Dashboard;
+  component: Dashboard,
 });
 
 function greeting() {
