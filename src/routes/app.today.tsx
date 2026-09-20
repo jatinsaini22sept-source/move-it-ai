@@ -76,7 +76,7 @@ function Today() {
               size="lg"
               className="mt-5 bg-signal text-signal-foreground hover:opacity-90"
             >
-              <Link to="/app/execute">
+              <Link to="/app/execute" search={{ task: undefined }}>
                 Start <ArrowRight className="ml-1.5 size-4" />
               </Link>
             </Button>

@@ -210,7 +210,7 @@ function Start() {
               className="mt-5 w-full bg-signal text-signal-foreground hover:opacity-90 sm:w-auto"
               onClick={() => {
                 applyPlan(plan, answers.objective.split(" ")[0] ?? "");
-                navigate({ to: "/app/execute" });
+                navigate({ to: "/app/execute", search: { task: undefined } });
               }}
             >
               Start my first action <ArrowRight className="ml-1.5 size-4" />
