@@ -12,6 +12,17 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as StartRouteImport } from './routes/start'
+import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppCopilotRouteImport } from './routes/app.copilot'
+import { Route as AppDecideRouteImport } from './routes/app.decide'
+import { Route as AppDropRouteImport } from './routes/app.drop'
+import { Route as AppExecuteRouteImport } from './routes/app.execute'
+import { Route as AppOutcomesRouteImport } from './routes/app.outcomes'
+import { Route as AppProjectsRouteImport } from './routes/app.projects'
+import { Route as AppRecordRouteImport } from './routes/app.record'
+import { Route as AppReviewRouteImport } from './routes/app.review'
+import { Route as AppTodayRouteImport } from './routes/app.today'
+import { Route as AppWorkflowRouteImport } from './routes/app.workflow'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,34 +39,163 @@ const StartRoute = StartRouteImport.update({
   path: '/start',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCopilotRoute = AppCopilotRouteImport.update({
+  id: '/copilot',
+  path: '/copilot',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDecideRoute = AppDecideRouteImport.update({
+  id: '/decide',
+  path: '/decide',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDropRoute = AppDropRouteImport.update({
+  id: '/drop',
+  path: '/drop',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppExecuteRoute = AppExecuteRouteImport.update({
+  id: '/execute',
+  path: '/execute',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppOutcomesRoute = AppOutcomesRouteImport.update({
+  id: '/outcomes',
+  path: '/outcomes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProjectsRoute = AppProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRecordRoute = AppRecordRouteImport.update({
+  id: '/record',
+  path: '/record',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppReviewRoute = AppReviewRouteImport.update({
+  id: '/review',
+  path: '/review',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTodayRoute = AppTodayRouteImport.update({
+  id: '/today',
+  path: '/today',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppWorkflowRoute = AppWorkflowRouteImport.update({
+  id: '/workflow',
+  path: '/workflow',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/app': typeof AppRoute
+  '/app': typeof AppRouteWithChildren
   '/start': typeof StartRoute
+  '/app/copilot': typeof AppCopilotRoute
+  '/app/decide': typeof AppDecideRoute
+  '/app/drop': typeof AppDropRoute
+  '/app/execute': typeof AppExecuteRoute
+  '/app/outcomes': typeof AppOutcomesRoute
+  '/app/projects': typeof AppProjectsRoute
+  '/app/record': typeof AppRecordRoute
+  '/app/review': typeof AppReviewRoute
+  '/app/today': typeof AppTodayRoute
+  '/app/workflow': typeof AppWorkflowRoute
+  '/app/': typeof AppIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/app': typeof AppRoute
   '/start': typeof StartRoute
+  '/app/copilot': typeof AppCopilotRoute
+  '/app/decide': typeof AppDecideRoute
+  '/app/drop': typeof AppDropRoute
+  '/app/execute': typeof AppExecuteRoute
+  '/app/outcomes': typeof AppOutcomesRoute
+  '/app/projects': typeof AppProjectsRoute
+  '/app/record': typeof AppRecordRoute
+  '/app/review': typeof AppReviewRoute
+  '/app/today': typeof AppTodayRoute
+  '/app/workflow': typeof AppWorkflowRoute
+  '/app': typeof AppIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/app': typeof AppRoute
+  '/app': typeof AppRouteWithChildren
   '/start': typeof StartRoute
+  '/app/copilot': typeof AppCopilotRoute
+  '/app/decide': typeof AppDecideRoute
+  '/app/drop': typeof AppDropRoute
+  '/app/execute': typeof AppExecuteRoute
+  '/app/outcomes': typeof AppOutcomesRoute
+  '/app/projects': typeof AppProjectsRoute
+  '/app/record': typeof AppRecordRoute
+  '/app/review': typeof AppReviewRoute
+  '/app/today': typeof AppTodayRoute
+  '/app/workflow': typeof AppWorkflowRoute
+  '/app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/app' | '/start'
+  fullPaths:
+    | '/'
+    | '/app'
+    | '/start'
+    | '/app/copilot'
+    | '/app/decide'
+    | '/app/drop'
+    | '/app/execute'
+    | '/app/outcomes'
+    | '/app/projects'
+    | '/app/record'
+    | '/app/review'
+    | '/app/today'
+    | '/app/workflow'
+    | '/app/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/app' | '/start'
-  id: '__root__' | '/' | '/app' | '/start'
+  to:
+    | '/'
+    | '/start'
+    | '/app/copilot'
+    | '/app/decide'
+    | '/app/drop'
+    | '/app/execute'
+    | '/app/outcomes'
+    | '/app/projects'
+    | '/app/record'
+    | '/app/review'
+    | '/app/today'
+    | '/app/workflow'
+    | '/app'
+  id:
+    | '__root__'
+    | '/'
+    | '/app'
+    | '/start'
+    | '/app/copilot'
+    | '/app/decide'
+    | '/app/drop'
+    | '/app/execute'
+    | '/app/outcomes'
+    | '/app/projects'
+    | '/app/record'
+    | '/app/review'
+    | '/app/today'
+    | '/app/workflow'
+    | '/app/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AppRoute: typeof AppRoute
+  AppRoute: typeof AppRouteWithChildren
   StartRoute: typeof StartRoute
 }
 
@@ -82,12 +222,119 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StartRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/copilot': {
+      id: '/app/copilot'
+      path: '/copilot'
+      fullPath: '/app/copilot'
+      preLoaderRoute: typeof AppCopilotRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/decide': {
+      id: '/app/decide'
+      path: '/decide'
+      fullPath: '/app/decide'
+      preLoaderRoute: typeof AppDecideRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/drop': {
+      id: '/app/drop'
+      path: '/drop'
+      fullPath: '/app/drop'
+      preLoaderRoute: typeof AppDropRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/execute': {
+      id: '/app/execute'
+      path: '/execute'
+      fullPath: '/app/execute'
+      preLoaderRoute: typeof AppExecuteRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/outcomes': {
+      id: '/app/outcomes'
+      path: '/outcomes'
+      fullPath: '/app/outcomes'
+      preLoaderRoute: typeof AppOutcomesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/projects': {
+      id: '/app/projects'
+      path: '/projects'
+      fullPath: '/app/projects'
+      preLoaderRoute: typeof AppProjectsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/record': {
+      id: '/app/record'
+      path: '/record'
+      fullPath: '/app/record'
+      preLoaderRoute: typeof AppRecordRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/review': {
+      id: '/app/review'
+      path: '/review'
+      fullPath: '/app/review'
+      preLoaderRoute: typeof AppReviewRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/today': {
+      id: '/app/today'
+      path: '/today'
+      fullPath: '/app/today'
+      preLoaderRoute: typeof AppTodayRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/workflow': {
+      id: '/app/workflow'
+      path: '/workflow'
+      fullPath: '/app/workflow'
+      preLoaderRoute: typeof AppWorkflowRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppRouteChildren {
+  AppCopilotRoute: typeof AppCopilotRoute
+  AppDecideRoute: typeof AppDecideRoute
+  AppDropRoute: typeof AppDropRoute
+  AppExecuteRoute: typeof AppExecuteRoute
+  AppOutcomesRoute: typeof AppOutcomesRoute
+  AppProjectsRoute: typeof AppProjectsRoute
+  AppRecordRoute: typeof AppRecordRoute
+  AppReviewRoute: typeof AppReviewRoute
+  AppTodayRoute: typeof AppTodayRoute
+  AppWorkflowRoute: typeof AppWorkflowRoute
+  AppIndexRoute: typeof AppIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppCopilotRoute: AppCopilotRoute,
+  AppDecideRoute: AppDecideRoute,
+  AppDropRoute: AppDropRoute,
+  AppExecuteRoute: AppExecuteRoute,
+  AppOutcomesRoute: AppOutcomesRoute,
+  AppProjectsRoute: AppProjectsRoute,
+  AppRecordRoute: AppRecordRoute,
+  AppReviewRoute: AppReviewRoute,
+  AppTodayRoute: AppTodayRoute,
+  AppWorkflowRoute: AppWorkflowRoute,
+  AppIndexRoute: AppIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AppRoute: AppRoute,
+  AppRoute: AppRouteWithChildren,
   StartRoute: StartRoute,
 }
 export const routeTree = rootRouteImport

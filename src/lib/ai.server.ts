@@ -1,5 +1,5 @@
 const GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
-const MODEL = "google/gemini-3.8-flash";
+const MODEL = "openai/gpt-6-astra";
 
 export interface AiResult<T> {
   data: T | null;
@@ -27,6 +27,7 @@ export async function aiJson<T>(system: string, user: string): Promise<AiResult<
       },
       body: JSON.stringify({
         model: MODEL,
+        reasoning_effort: "low",
         response_format: { type: "json_object" },
         messages: [
           {
